@@ -18,7 +18,7 @@ const rawPortfolioData: PortfolioData = {
 				},
 				{
 					type: "innovation",
-					text: "Conceptualized and built Essay Architect to solve the 'blank page' problem, and PTE Class Coverage Studio for systematic curriculum tracking.",
+					text: "Built PTE Class Coverage Studio for systematic curriculum tracking.",
 				},
 			],
 			color: "bg-stone-900",
