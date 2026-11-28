@@ -1,15 +1,18 @@
 import React from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import type { ProjectItem } from "../types/portfolio";
 
 const GITHUB_URL = "https://github.com/scuba3198";
-const DIVE_LOG_URL = "https://scuba3198.github.io/scuba3198/";
 
 interface ProgrammingProps {
 	projects: ProjectItem[];
+	onOpenDiveLog: () => void;
 }
 
-const Programming: React.FC<ProgrammingProps> = ({ projects }) => {
+const Programming: React.FC<ProgrammingProps> = ({
+	projects,
+	onOpenDiveLog,
+}) => {
 	return (
 		<div className="max-w-4xl mx-auto">
 			<h2 className="section-title">Selected work</h2>
@@ -75,15 +78,14 @@ const Programming: React.FC<ProgrammingProps> = ({ projects }) => {
 					<Github size={14} />
 					More on GitHub
 				</a>
-				<a
-					href={DIVE_LOG_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="inline-flex items-center gap-2 mono text-[10px] md:text-xs uppercase tracking-widest text-stone-500 hover:text-white transition-colors"
+				<button
+					type="button"
+					onClick={onOpenDiveLog}
+					className="inline-flex items-center gap-2 mono text-[10px] md:text-xs uppercase tracking-widest text-stone-500 hover:text-white transition-colors cursor-pointer"
 				>
-					<ArrowUpRight size={14} />
+					<ArrowDown size={14} />
 					Dive log
-				</a>
+				</button>
 			</div>
 		</div>
 	);

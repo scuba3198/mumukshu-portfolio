@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
+import { ArrowDown } from "lucide-react";
 
 interface HomeProps {
 	name: string;
 	title: string;
+	onOpenDiveLog: () => void;
 }
 
-const Home: React.FC<HomeProps> = ({ name, title }) => {
+const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 	const nameParts = (name || "PORTFOLIO").split(" ");
 	const displayName = (nameParts[0] || "PORTFOLIO").toUpperCase();
 	const letters = displayName.split("");
@@ -113,6 +115,22 @@ const Home: React.FC<HomeProps> = ({ name, title }) => {
 			>
 				{title}
 			</p>
+
+			<div
+				className={`mt-8 md:mt-12 hero-title${titleVisible ? " hero-title--visible" : ""}`}
+			>
+				<button
+					type="button"
+					onClick={onOpenDiveLog}
+					className="group inline-flex items-center gap-3 mono text-[10px] md:text-xs uppercase tracking-widest text-white border border-orange-500 px-5 py-3 hover:bg-orange-500 hover:text-black transition-colors cursor-pointer"
+				>
+					Take the plunge: my dive log
+					<ArrowDown
+						size={14}
+						className="transition-transform group-hover:translate-y-1"
+					/>
+				</button>
+			</div>
 		</div>
 	);
 };
