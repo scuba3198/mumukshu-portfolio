@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import Experience from "./components/Experience";
@@ -7,8 +7,23 @@ import Marquee from "./components/Marquee";
 import DiveLog from "./components/DiveLog";
 import { portfolioData } from "./data/portfolio";
 
+// Direct link to the dive log: https://mumukshudc.com/#divelog
+const DIVE_LOG_HASH = "#divelog";
+
 function App(): React.JSX.Element {
-	const [activeTab, setActiveTab] = useState("home");
+	const [activeTab, setActiveTab] = useState(() =>
+		window.location.hash === DIVE_LOG_HASH ? "divelog" : "home",
+	);
+
+	// Keep the address bar in step, so the link can be copied and shared
+	useEffect(() => {
+		const { hash, pathname, search } = window.location;
+		if (activeTab === "divelog") {
+			window.history.replaceState(null, "", DIVE_LOG_HASH);
+		} else if (hash === DIVE_LOG_HASH) {
+			window.history.replaceState(null, "", pathname + search);
+		}
+	}, [activeTab]);
 	const { profile, experience, education, projects } = portfolioData;
 
 	// Remember where the dive log was opened from, so "back" returns there
