@@ -69,7 +69,7 @@ Ensure you have [Node.js](https://nodejs.org) (v18+) installed.
    ```
 
 > [!TIP]
-   > The build process runs both TypeScript compilation (`tsc`) and Oxlint checks before outputting assets to verify type safety and prevent deployment errors.
+   > The build process runs both TypeScript compilation (`tsc`) and Oxlint checks before outputting assets to verify type safety and prevent deployment errors. It then prerenders the home page into `dist/index.html` (`src/entry-server.tsx` and `scripts/prerender.js`), so search engines get the full content and JSON-LD without running JavaScript.
 
 ## Project Structure
 

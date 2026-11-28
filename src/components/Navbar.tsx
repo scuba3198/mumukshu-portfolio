@@ -39,12 +39,14 @@ const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
 			<div className="flex items-center gap-5 md:gap-6 text-stone-500">
 				<a
 					href="mailto:hello@mumukshudc.com"
+					aria-label="Email"
 					className="hover:text-white transition-colors"
 				>
 					<Mail size={16} className="md:w-[18px] md:h-[18px]" />
 				</a>
 				<a
 					href="tel:+9779862329617"
+					aria-label="Call"
 					className="hover:text-white transition-colors"
 					title="Call"
 				>
@@ -54,6 +56,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
 					href="https://github.com/scuba3198"
 					target="_blank"
 					rel="noopener noreferrer"
+					aria-label="GitHub"
 					className="hover:text-white transition-colors"
 				>
 					<Github size={16} className="md:w-[18px] md:h-[18px]" />

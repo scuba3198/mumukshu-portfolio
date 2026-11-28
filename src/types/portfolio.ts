@@ -21,6 +21,8 @@ export interface ExperienceItem {
 
 // ── Education ──
 export interface EducationItem {
+	// A university degree, or an online course with no degree behind it
+	kind: "degree" | "course";
 	degree: string;
 	institution: string;
 	year: string;

@@ -7,11 +7,14 @@ import DiveLog from "./components/DiveLog";
 import { portfolioData } from "./data/portfolio";
 
 // Direct link to the dive log: https://mumukshudc.com/#divelog
-const DIVE_LOG_HASH = "#divelog";
+export const DIVE_LOG_HASH = "#divelog";
 
 function App(): React.JSX.Element {
+	// The prerender has no window, and renders the home tab
 	const [activeTab, setActiveTab] = useState(() =>
-		window.location.hash === DIVE_LOG_HASH ? "programming" : "home",
+		typeof window !== "undefined" && window.location.hash === DIVE_LOG_HASH
+			? "programming"
+			: "home",
 	);
 	// The Programming tab is the dive log
 	const isDiveLog = activeTab === "programming";
@@ -41,7 +44,7 @@ function App(): React.JSX.Element {
 			case "home":
 				return home;
 			case "experience":
-				return <Experience experiences={experience} education={education} />;
+				return null;
 			case "programming":
 				return <DiveLog onBack={() => setActiveTab("home")} />;
 			case "resume":
@@ -66,6 +69,10 @@ function App(): React.JSX.Element {
 				<Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 				<main className={isDiveLog ? "mt-2" : "mt-8 md:mt-16"}>
 					{renderContent()}
+					{/* Always mounted, so the prerendered page carries it for search engines */}
+					<div hidden={activeTab !== "experience"}>
+						<Experience experiences={experience} education={education} />
+					</div>
 				</main>
 			</div>
 			{activeTab === "home" && <Marquee />}

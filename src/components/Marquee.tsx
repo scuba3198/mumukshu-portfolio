@@ -5,7 +5,12 @@ const Marquee: React.FC = () => {
 		"WELCOME TO MY PORTFOLIO • IELTS/PTE INSTRUCTOR • SOFTWARE ENGINEER • LET'S CONNECT • ";
 
 	return (
-		<div className="marquee-container fixed -bottom-8 left-0 w-full z-50 pointer-events-none select-none">
+		// Repeats one message, so search snippets and screen readers skip it
+		<div
+			data-nosnippet
+			aria-hidden="true"
+			className="marquee-container fixed -bottom-8 left-0 w-full z-50 pointer-events-none select-none"
+		>
 			<div className="animate-marquee">
 				<div className="marquee-content flex-none">{message.repeat(5)}</div>
 				<div className="marquee-content flex-none">{message.repeat(5)}</div>

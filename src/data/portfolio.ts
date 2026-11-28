@@ -129,16 +129,19 @@ const rawPortfolioData: PortfolioData = {
 	],
 	education: [
 		{
+			kind: "degree",
 			degree: "B.E. in Software Engineering",
 			institution: "Bohai University, China",
 			year: "2018",
 		},
 		{
+			kind: "course",
 			degree: "Masterpieces of World Lit.",
 			institution: "HarvardX (EdX)",
 			year: "2020",
 		},
 		{
+			kind: "degree",
 			degree: "M.A. in English",
 			institution: "H.N.B. Garhwal University, India",
 			year: "2021",

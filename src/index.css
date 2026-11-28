@@ -63,6 +63,11 @@
 		}
 	}
 
+	/* Draws a hero letter without putting it in the page text */
+	.hero-glyph::before {
+		content: attr(data-letter);
+	}
+
 	/* Sliced Text Effect */
 	.slice-top,
 	.slice-bottom {

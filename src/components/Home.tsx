@@ -127,9 +127,9 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 						<LightsaberHilt />
 					</button>
 
-					{/* Letter group */}
+					{/* Letter group. The letters are drawn in CSS from data-letter,
+					    so the heading's text is the name, once. */}
 					<h1
-						aria-label={displayName}
 						className="font-black tracking-tighter text-outline uppercase select-none leading-none relative flex"
 						style={{
 							fontSize: "1em",
@@ -137,6 +137,7 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 							perspectiveOrigin: "50% 50%",
 						}}
 					>
+						<span className="sr-only">{name}</span>
 						{letters.map((letter, i) => (
 							<span
 								key={i}
@@ -155,18 +156,16 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 								>
 									{/* Top Slice */}
 									<span
-										className={`absolute inset-0 slice-top ${isSplitting ? "slice-top--split" : ""}`}
-									>
-										{letter}
-									</span>
+										data-letter={letter}
+										className={`absolute inset-0 hero-glyph slice-top ${isSplitting ? "slice-top--split" : ""}`}
+									/>
 									{/* Bottom Slice */}
 									<span
-										className={`absolute inset-0 slice-bottom ${isSplitting ? "slice-bottom--split" : ""}`}
-									>
-										{letter}
-									</span>
+										data-letter={letter}
+										className={`absolute inset-0 hero-glyph slice-bottom ${isSplitting ? "slice-bottom--split" : ""}`}
+									/>
 									{/* Invisible original to maintain layout */}
-									<span className="opacity-0">{letter}</span>
+									<span data-letter={letter} className="hero-glyph opacity-0" />
 								</span>
 							</span>
 						))}
