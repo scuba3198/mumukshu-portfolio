@@ -6,7 +6,7 @@
   # Mumukshu D.C. Portfolio
   *IELTS/PTE Instructor & Software Engineer*
   
-  [![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-2ea44f?style=flat-square&logo=github)](https://scuba3198.github.io/mumukshu-portfolio/)
+  [![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-2ea44f?style=flat-square&logo=github)](https://mumukshudc.com/)
   [![GitHub License](https://img.shields.io/github/license/scuba3198/mumukshu-portfolio?style=flat-square)](LICENSE)
 
   ⭐ If you like this project, star it on GitHub!
@@ -55,7 +55,7 @@ Ensure you have [Node.js](https://nodejs.org) (v18+) installed.
    ```bash
    npm run dev
    ```
-   Open [http://localhost:5173/mumukshu-portfolio/](http://localhost:5173/mumukshu-portfolio/) to preview.
+   Open [http://localhost:5173/](http://localhost:5173/) to preview.
 
 4. **Verify quality & formatting:**
    ```bash

@@ -13,7 +13,7 @@
 		"preview": "vite preview",
 		"typecheck": "tsc --noEmit"
 	},
-	"homepage": "https://scuba3198.github.io/mumukshu-portfolio/",
+	"homepage": "https://mumukshudc.com/",
 	"dependencies": {
 		"clsx": "^2.1.1",
 		"lucide-react": "^0.562.0",
