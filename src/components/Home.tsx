@@ -12,6 +12,7 @@ import {
 interface HomeProps {
 	name: string;
 	title: string;
+	buildNote: string;
 	writingNote: ProfileData["writingNote"];
 	onOpenDiveLog: () => void;
 }
@@ -70,6 +71,7 @@ const detourArrow = (from: Point, via: Point, to: Point) => {
 const Home: React.FC<HomeProps> = ({
 	name,
 	title,
+	buildNote,
 	writingNote,
 	onOpenDiveLog,
 }) => {
@@ -448,12 +450,14 @@ const Home: React.FC<HomeProps> = ({
 					ref={plungeRef}
 					className={`mt-8 md:mt-12 hero-title${titleVisible ? " hero-title--visible" : ""}`}
 				>
+					{/* The arrow from "Software Engineer" lands here */}
+					<p className="mb-3 text-xs md:text-sm text-stone-200">{buildNote}</p>
 					<button
 						type="button"
 						onClick={onOpenDiveLog}
 						className="group inline-flex items-center gap-3 mono text-[10px] md:text-xs uppercase tracking-widest text-white border border-orange-500 px-5 py-3 hover:bg-orange-500 hover:text-black transition-colors cursor-pointer"
 					>
-						Take the plunge: my dive log
+						Take the plunge: see my projects
 						<ArrowDown
 							size={14}
 							className="transition-transform group-hover:translate-y-1"

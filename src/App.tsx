@@ -34,6 +34,7 @@ function App(): React.JSX.Element {
 		<Home
 			name={profile.name}
 			title={profile.title}
+			buildNote={profile.buildNote}
 			writingNote={profile.writingNote}
 			onOpenDiveLog={() => setActiveTab("programming")}
 		/>

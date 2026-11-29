@@ -4,6 +4,7 @@ const rawPortfolioData: PortfolioData = {
 	profile: {
 		name: "Mumukshu D.C.",
 		title: "IELTS/PTE Instructor, Software Engineer & Part-time Writer",
+		buildNote: "I build apps with AI coding tools.",
 		// \u00a0 stops the paper's name and "among others" splitting across lines
 		writingNote: [
 			"My writing has been published in ",

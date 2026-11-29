@@ -47,6 +47,8 @@ export interface TextLink {
 export interface ProfileData {
 	name: string;
 	title: string;
+	// How the projects are made, shown above the link to them
+	buildNote: string;
 	// A sentence in pieces, so that some of them can be links
 	writingNote: (string | TextLink)[];
 }
