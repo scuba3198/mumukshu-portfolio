@@ -23,12 +23,12 @@ const rawPortfolioData: PortfolioData = {
 		{
 			id: 1,
 			company: "KIEC Pvt. Ltd.",
-			role: "PTE Instructor",
+			role: "PTE Instructor (Part-time, On-call)",
 			period: "Jun 2025 – Present",
 			highlights: [
 				{
 					type: "general",
-					text: "Currently teaching 4 hours per day across multiple batches due to exceptionally high student retention and feedback.",
+					text: "Taught up to 4 hours per day across multiple batches due to exceptionally high student retention and feedback.",
 				},
 				{
 					type: "innovation",
@@ -41,7 +41,7 @@ const rawPortfolioData: PortfolioData = {
 		{
 			id: 2,
 			company: "Education Connect Pvt. Ltd.",
-			role: "PTE Instructor",
+			role: "PTE Instructor (Part-time, On-call)",
 			period: "Aug 2025 – Present",
 			highlights: [
 				{
@@ -55,7 +55,7 @@ const rawPortfolioData: PortfolioData = {
 		{
 			id: 3,
 			company: "Mark Education Foundation",
-			role: "IELTS & PTE Instructor",
+			role: "IELTS & PTE Instructor (Part-time, On-call)",
 			period: "Jul 2025 – Present",
 			highlights: [
 				{
@@ -69,7 +69,7 @@ const rawPortfolioData: PortfolioData = {
 		{
 			id: 4,
 			company: "Secured Life Intl. Group",
-			role: "PTE Instructor",
+			role: "PTE Instructor (Full-time)",
 			period: "Dec 2024 – Jun 2025",
 			highlights: [
 				{
@@ -87,7 +87,7 @@ const rawPortfolioData: PortfolioData = {
 		{
 			id: 5,
 			company: "NCLEX Preparation Center",
-			role: "PTE & OET Instructor (Remote)",
+			role: "PTE & OET Instructor (Full-time, Remote)",
 			period: "Nov 2024 – Jun 2025",
 			highlights: [
 				{
