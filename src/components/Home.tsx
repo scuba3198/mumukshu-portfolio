@@ -14,6 +14,16 @@ interface HomeProps {
 	onOpenDiveLog: () => void;
 }
 
+// Sparks thrown from each cut, in em. "x" leans the way the blade is travelling
+const SPARKS = [
+	{ x: 0.14, y: -0.52, delay: 0 },
+	{ x: 0.42, y: -0.3, delay: 30 },
+	{ x: -0.1, y: -0.36, delay: 55 },
+	{ x: 0.3, y: 0.46, delay: 10 },
+	{ x: 0.5, y: 0.24, delay: 45 },
+	{ x: -0.16, y: 0.34, delay: 25 },
+];
+
 const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 	const nameParts = (name || "PORTFOLIO").split(" ");
 	const displayName = (nameParts[0] || "PORTFOLIO").toUpperCase();
@@ -26,33 +36,50 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 	const [bladeOn, setBladeOn] = useState(false);
 	// The hilt only responds once the opening ignition has happened
 	const [saberReady, setSaberReady] = useState(false);
-	const [isSplitting, setIsSplitting] = useState(false);
 	const [titleVisible, setTitleVisible] = useState(false);
 	const [shakeActive, setShakeActive] = useState(false);
-	const cutTimers = useRef<number[]>([]);
+	const headingRef = useRef<HTMLHeadingElement>(null);
+	const bladeRef = useRef<HTMLSpanElement>(null);
+	const shakeTimers = useRef<number[]>([]);
 
-	const clearCut = () => {
-		cutTimers.current.forEach((timer) => window.clearTimeout(timer));
-		cutTimers.current = [];
-		setIsSplitting(false);
+	const clearShake = () => {
+		shakeTimers.current.forEach((timer) => window.clearTimeout(timer));
+		shakeTimers.current = [];
 		setShakeActive(false);
 	};
 
-	// The blade comes on: the letters split and the screen shakes
+	// Where each letter sits along the blade, from 0 at the emitter to 1 at the
+	// tip. CSS times each cut, and each rejoin, to the moment the tip passes
+	const measureCuts = () => {
+		const heading = headingRef.current;
+		const blade = bladeRef.current;
+		const saber = blade?.parentElement;
+		if (!heading || !blade || !saber) return;
+
+		const reach = saber.clientWidth - blade.offsetLeft;
+		heading.querySelectorAll<HTMLElement>(".hero-letter").forEach((letter) => {
+			const centre =
+				heading.offsetLeft + letter.offsetLeft + letter.offsetWidth / 2;
+			const along = (centre - blade.offsetLeft) / reach;
+			letter.style.setProperty("--cut-at", along.toFixed(3));
+		});
+	};
+
+	// The blade comes on: it cuts through the letters and the screen shakes. The
+	// letters stay cut for as long as it is on
 	const igniteBlade = () => {
-		clearCut();
+		clearShake();
+		measureCuts();
 		setBladeOn(true);
-		setIsSplitting(true);
-		cutTimers.current = [
+		shakeTimers.current = [
 			window.setTimeout(() => setShakeActive(true), 50),
 			window.setTimeout(() => setShakeActive(false), 450),
-			window.setTimeout(() => setIsSplitting(false), 1200),
 		];
 	};
 
 	const toggleSaber = () => {
 		if (bladeOn) {
-			clearCut();
+			clearShake();
 			setBladeOn(false);
 			playRetraction();
 		} else {
@@ -102,12 +129,14 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 		// Leaving the homepage switches the sound off
 		return () => {
 			document.removeEventListener("visibilitychange", onVisibilityChange);
-			cutTimers.current.forEach((timer) => window.clearTimeout(timer));
+			shakeTimers.current.forEach((timer) => window.clearTimeout(timer));
 			stopSaberSound();
 		};
 	}, []);
 
 	const saberAction = bladeOn ? "Retract lightsaber" : "Ignite lightsaber";
+	// Off after having been on: the cuts weld shut and cool
+	const saberState = bladeOn ? " saber--on" : saberReady ? " saber--off" : "";
 
 	return (
 		<div
@@ -115,7 +144,7 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 		>
 			{/* The saber sizes itself to the width of this box */}
 			<div className="w-full flex justify-center mb-6 md:mb-10 [container-type:inline-size]">
-				<div className={`saber${bladeOn ? " saber--on" : ""}`}>
+				<div className={`saber${saberState}`}>
 					<button
 						type="button"
 						onClick={toggleSaber}
@@ -130,6 +159,7 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 					{/* Letter group. The letters are drawn in CSS from data-letter,
 					    so the heading's text is the name, once. */}
 					<h1
+						ref={headingRef}
 						className="font-black tracking-tighter text-outline uppercase select-none leading-none relative flex"
 						style={{
 							fontSize: "1em",
@@ -151,27 +181,39 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 								}
 							>
 								{/* Inner container to hold the slices */}
-								<span
-									className={`block transition-transform duration-500 ${isSplitting ? "scale-[1.02]" : "scale-100"}`}
-								>
+								<span className="block">
 									{/* Top Slice */}
 									<span
 										data-letter={letter}
-										className={`absolute inset-0 hero-glyph slice-top ${isSplitting ? "slice-top--split" : ""}`}
+										className="absolute inset-0 hero-glyph slice slice-top"
 									/>
 									{/* Bottom Slice */}
 									<span
 										data-letter={letter}
-										className={`absolute inset-0 hero-glyph slice-bottom ${isSplitting ? "slice-bottom--split" : ""}`}
+										className="absolute inset-0 hero-glyph slice slice-bottom"
 									/>
 									{/* Invisible original to maintain layout */}
 									<span data-letter={letter} className="hero-glyph opacity-0" />
+								</span>
+								<span className="cut-sparks">
+									{SPARKS.map((spark, j) => (
+										<span
+											key={j}
+											style={
+												{
+													"--spark-x": `${spark.x}em`,
+													"--spark-y": `${spark.y}em`,
+													"--spark-delay": `${spark.delay}ms`,
+												} as React.CSSProperties
+											}
+										/>
+									))}
 								</span>
 							</span>
 						))}
 					</h1>
 
-					<span className="saber-blade" aria-hidden="true" />
+					<span ref={bladeRef} className="saber-blade" aria-hidden="true" />
 				</div>
 			</div>
 

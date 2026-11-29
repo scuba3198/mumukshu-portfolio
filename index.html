@@ -8,6 +8,12 @@
 			href="/favicon.svg"
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<!-- Black before the stylesheet arrives. The dev server loads it late -->
+		<style>
+			html {
+				background: #000;
+			}
+		</style>
 		<title>Mumukshu D.C. | IELTS/PTE Instructor &amp; Software Engineer</title>
 		<meta
 			name="description"
@@ -73,7 +79,7 @@
 	</head>
 
 	<body
-		class="antialiased selection:bg-orange-500/20 selection:text-orange-500 transition-colors duration-500"
+		class="antialiased selection:bg-orange-500/20 selection:text-orange-500"
 	>
 		<div id="root"></div>
 		<script type="module" src="/src/main.tsx"></script>
