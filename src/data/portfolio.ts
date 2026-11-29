@@ -4,8 +4,20 @@ const rawPortfolioData: PortfolioData = {
 	profile: {
 		name: "Mumukshu D.C.",
 		title: "IELTS/PTE Instructor, Software Engineer & Part-time Writer",
-		writingNote:
-			"My writing has been published in ShareSansar and The Annapurna Express, among others.",
+		// \u00a0 stops the paper's name and "among others" splitting across lines
+		writingNote: [
+			"My writing has been published in ",
+			{
+				text: "ShareSansar",
+				url: "https://www.sharesansar.com/newsdetail/how-george-soros-broke-the-bank-of-england-on-black-wednesday-2024-12-22",
+			},
+			" and ",
+			{
+				text: "The\u00a0Annapurna\u00a0Express",
+				url: "https://theannapurnaexpress.com/story/58789/",
+			},
+			", among\u00a0others.",
+		],
 	},
 	experience: [
 		{

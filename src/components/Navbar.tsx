@@ -23,10 +23,11 @@ const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
 				</span>
 			</div>
 
-			<ul className="flex items-center gap-4 md:gap-12">
+			<ul className="flex items-center gap-4 md:gap-6 lg:gap-12">
 				{navItems.map((item) => (
 					<li key={item.id}>
 						<button
+							data-tab={item.id}
 							onClick={() => setActiveTab(item.id)}
 							className={`text-[10px] md:text-sm uppercase tracking-widest transition-colors duration-300 cursor-pointer ${activeTab === item.id ? "text-white" : "text-stone-500 hover:text-white"}`}
 						>

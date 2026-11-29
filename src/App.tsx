@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import Experience from "./components/Experience";
-import Marquee from "./components/Marquee";
 import DiveLog from "./components/DiveLog";
 import { portfolioData } from "./data/portfolio";
 
@@ -65,7 +64,7 @@ function App(): React.JSX.Element {
 		<>
 			{/* The dive log fills the screen, so it needs less space around it */}
 			<div
-				className={`max-w-7xl mx-auto px-6 md:px-12 ${isDiveLog ? "pb-6" : "pb-32"}`}
+				className={`relative max-w-7xl mx-auto px-6 md:px-12 ${isDiveLog ? "pb-6" : "pb-12"}`}
 			>
 				<Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 				<main className={isDiveLog ? "mt-2" : "mt-8 md:mt-16"}>
@@ -76,7 +75,6 @@ function App(): React.JSX.Element {
 					</div>
 				</main>
 			</div>
-			{activeTab === "home" && <Marquee />}
 		</>
 	);
 }

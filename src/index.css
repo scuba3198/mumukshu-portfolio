@@ -457,6 +457,41 @@
 		}
 	}
 
+	/* An arrow from the title's last "r" down to the note about writing.
+	   Home.tsx measures where that "r" sits and sets --writer-x */
+	.writer-note {
+		--writer-x: calc(50% + 4.5rem);
+		/* Narrow on phones, to leave room beside it for the arrow to the button.
+		   --tip-at is how far along the note the arrowhead points */
+		--note-width: min(12rem, 55%);
+		--tip-at: 0.3;
+	}
+
+	/* The arrow starts at 52,2 of its 56x44 box and ends at 8,42 */
+	.writer-arrow {
+		width: 3.5rem;
+		height: 2.75rem;
+		margin: 0.25rem 0 0.5rem calc(var(--writer-x) - 3.25rem);
+	}
+
+	/* The note follows the arrowhead, without leaving the screen */
+	.writer-note-text {
+		width: var(--note-width);
+		margin-inline: clamp(
+				1rem,
+				var(--writer-x) - 2.75rem - var(--note-width) * var(--tip-at),
+				100% - 0.75rem - var(--note-width)
+			)
+			0;
+	}
+
+	@media (min-width: 768px) {
+		.writer-note {
+			--note-width: min(18rem, 100% - 2rem);
+			--tip-at: 0.5;
+		}
+	}
+
 	.text-outline {
 		-webkit-text-stroke: 2px #808080;
 		/* The black fill covers the inner half of the stroke, and any stray lines */
@@ -470,42 +505,6 @@
 
 	.list-item-container {
 		@apply py-6 border-b border-stone-800/50 hover:bg-stone-900/30 transition-all duration-300 px-0 md:px-4 md:-mx-4;
-	}
-
-	/* Marquee Animation - Perfectly Seamless */
-	@keyframes marquee-left {
-		0% {
-			transform: translateX(-10%);
-		}
-
-		100% {
-			transform: translateX(-60%);
-		}
-	}
-
-	.animate-marquee {
-		display: flex;
-		flex-direction: row;
-		width: max-content;
-		animation: marquee-left var(--marquee-speed, 30s) linear infinite;
-		will-change: transform;
-	}
-
-	.marquee-container {
-		@apply overflow-hidden whitespace-nowrap bg-orange-500 py-8 md:py-10 border-t-4 border-b-4 border-black;
-		transform: rotate(-2.5deg) scale(1.15);
-		z-index: 100;
-		--marquee-speed: 30s;
-	}
-
-	@media (min-width: 768px) {
-		.marquee-container {
-			--marquee-speed: 50s;
-		}
-	}
-
-	.marquee-content {
-		@apply inline-block font-black uppercase text-3xl md:text-7xl tracking-[-0.05em] text-black;
 	}
 }
 

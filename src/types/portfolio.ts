@@ -39,10 +39,16 @@ export interface ProjectItem {
 }
 
 // ── Profile ──
+export interface TextLink {
+	text: string;
+	url: string;
+}
+
 export interface ProfileData {
 	name: string;
 	title: string;
-	writingNote: string;
+	// A sentence in pieces, so that some of them can be links
+	writingNote: (string | TextLink)[];
 }
 
 // ── Root Data Shape ──
