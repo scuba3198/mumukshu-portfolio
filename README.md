@@ -4,7 +4,7 @@
   <img src="public/favicon.svg" width="96" alt="Portfolio Icon">
   
   # Mumukshu D.C. Portfolio
-  *IELTS/PTE Instructor & Software Engineer*
+  *IELTS/PTE Instructor, Software Engineer & Part-time Writer*
   
   [![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-2ea44f?style=flat-square&logo=github)](https://mumukshudc.com/)
   [![GitHub License](https://img.shields.io/github/license/scuba3198/mumukshu-portfolio?style=flat-square)](LICENSE)

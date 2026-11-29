@@ -3,7 +3,9 @@ import type { PortfolioData } from "../types/portfolio";
 const rawPortfolioData: PortfolioData = {
 	profile: {
 		name: "Mumukshu D.C.",
-		title: "IELTS/PTE Instructor & Software Engineer",
+		title: "IELTS/PTE Instructor, Software Engineer & Part-time Writer",
+		writingNote:
+			"My writing has been published in ShareSansar and The Annapurna Express, among others.",
 	},
 	experience: [
 		{

@@ -11,6 +11,7 @@ import {
 interface HomeProps {
 	name: string;
 	title: string;
+	writingNote: string;
 	onOpenDiveLog: () => void;
 }
 
@@ -24,7 +25,12 @@ const SPARKS = [
 	{ x: -0.16, y: 0.34, delay: 25 },
 ];
 
-const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
+const Home: React.FC<HomeProps> = ({
+	name,
+	title,
+	writingNote,
+	onOpenDiveLog,
+}) => {
 	const nameParts = (name || "PORTFOLIO").split(" ");
 	const displayName = (nameParts[0] || "PORTFOLIO").toUpperCase();
 	const letters = displayName.split("");
@@ -218,10 +224,24 @@ const Home: React.FC<HomeProps> = ({ name, title, onOpenDiveLog }) => {
 			</div>
 
 			<p
-				className={`mono text-orange-500 text-[10px] md:text-base tracking-[0.2em] md:tracking-[0.3em] uppercase px-4 hero-title${titleVisible ? " hero-title--visible" : ""}`}
+				className={`mono text-orange-500 text-[10px] md:text-base tracking-[0.2em] md:tracking-[0.3em] uppercase leading-relaxed text-balance px-4 hero-title${titleVisible ? " hero-title--visible" : ""}`}
 			>
-				{title}
+				{/* Each role is kept whole, so lines only break between roles */}
+				{title.split(/(?<=,) | (?=&)/).map((role) => (
+					<React.Fragment key={role}>
+						<span className="inline-block">{role}</span>{" "}
+					</React.Fragment>
+				))}
 			</p>
+
+			{/* The wrapper takes the fade-in, so the text keeps its own colour */}
+			<div
+				className={`hero-title${titleVisible ? " hero-title--visible" : ""}`}
+			>
+				<p className="mt-4 px-4 max-w-xl text-xs md:text-sm leading-relaxed text-balance text-stone-400">
+					{writingNote}
+				</p>
+			</div>
 
 			<div
 				className={`mt-8 md:mt-12 hero-title${titleVisible ? " hero-title--visible" : ""}`}

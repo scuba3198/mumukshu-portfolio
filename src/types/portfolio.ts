@@ -42,6 +42,7 @@ export interface ProjectItem {
 export interface ProfileData {
 	name: string;
 	title: string;
+	writingNote: string;
 }
 
 // ── Root Data Shape ──

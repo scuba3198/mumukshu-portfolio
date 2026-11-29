@@ -2,7 +2,7 @@ import React from "react";
 
 const Marquee: React.FC = () => {
 	const message =
-		"WELCOME TO MY PORTFOLIO • IELTS/PTE INSTRUCTOR • SOFTWARE ENGINEER • LET'S CONNECT • ";
+		"WELCOME TO MY PORTFOLIO • IELTS/PTE INSTRUCTOR • SOFTWARE ENGINEER • PART-TIME WRITER • LET'S CONNECT • ";
 
 	return (
 		// Repeats one message, so search snippets and screen readers skip it
