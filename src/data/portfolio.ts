@@ -78,6 +78,10 @@ const rawPortfolioData: PortfolioData = {
 					text: "Designed comprehensive PTE curriculum for diverse age groups.",
 				},
 				{
+					type: "general",
+					text: "Also handled student counselling and documentation.",
+				},
+				{
 					type: "impact",
 					text: "99% of students scored above 60 under my mentorship.",
 				},
@@ -94,6 +98,10 @@ const rawPortfolioData: PortfolioData = {
 				{
 					type: "general",
 					text: "Taught specialized English proficiency to nurses post-NCLEX for US migration.",
+				},
+				{
+					type: "general",
+					text: "Also taught GED English to NCLEX students remotely.",
 				},
 				{
 					type: "impact",
