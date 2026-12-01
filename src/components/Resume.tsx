@@ -11,7 +11,7 @@ const RESUMES = [
 	{
 		id: "teaching",
 		label: "Teaching",
-		file: "Mumukshu_DC_Resume_Updated.pdf",
+		file: "Mumukshu_DC_Resume_Teaching.pdf",
 		title: "Mumukshu D.C. teaching resume",
 	},
 ] as const;
