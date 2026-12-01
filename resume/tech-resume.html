@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mumukshu D.C. – Resume</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.42; color: #1a1a1a; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 10px; }
+  h1 { font-size: 21pt; letter-spacing: 0.5px; }
+  .tagline { font-size: 10.5pt; color: #333; margin-top: 2px; }
+  .contact { font-size: 9.5pt; margin-top: 4px; }
+  .contact span + span::before { content: " | "; color: #888; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1.2px solid #1a1a1a; padding-bottom: 2px; margin: 14px 0 6px; }
+  p.summary { text-align: left; }
+  .skills div { display: grid; grid-template-columns: 128px 1fr; margin-bottom: 2px; }
+  .skills b { font-weight: bold; }
+  .item { margin-bottom: 8px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .title { font-weight: bold; }
+  .meta { font-size: 9.5pt; color: #444; white-space: nowrap; }
+  .stack { font-style: italic; color: #444; font-size: 9.5pt; }
+  ul { margin: 2px 0 0 16px; }
+  li { margin-bottom: 1px; }
+  .more { margin-top: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mumukshu D.C.</h1>
+  <div class="tagline">Software Engineer · TypeScript / React · Rust · C#</div>
+  <div class="contact">
+    <span>Kathmandu, Nepal</span><span>+977-986-232-9617</span><span><a href="mailto:hello@mumukshudc.com">hello@mumukshudc.com</a></span><span><a href="https://github.com/scuba3198">github.com/scuba3198</a></span><span><a href="https://mumukshudc.com">mumukshudc.com</a></span>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p class="summary">Software Engineering graduate who builds and ships software across the stack: React/TypeScript web apps with Supabase backends, Rust/WebAssembly and TypeScript browser extensions, and C# and PowerShell Windows utilities. 16 public projects on GitHub, several live, built with AI coding tools to move fast.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <div><b>Languages:</b><span>TypeScript, JavaScript, Rust, C#, ReScript, PowerShell, SQL, HTML, CSS</span></div>
+  <div><b>Web &amp; Extensions:</b><span>React, Tailwind CSS, Vite, WebAssembly, Chrome Extensions (Manifest V3), offline-first apps</span></div>
+  <div><b>Backend &amp; Data:</b><span>Supabase (PostgreSQL, authentication, cloud sync), Effect</span></div>
+  <div><b>Tooling:</b><span>Git, GitHub Actions (CI/CD), GitHub Pages, Prettier, AI-assisted development</span></div>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="row"><span><span class="title">PTE Class Coverage</span> · <span class="stack">TypeScript, React, Supabase, Effect</span></span><span class="meta"><a href="https://scuba3198.github.io/pte-class-coverage/">Live demo</a> · <a href="https://github.com/scuba3198/pte-class-coverage">Code</a></span></div>
+  <ul>
+    <li>Local-first tracker that shows which parts of a curriculum each class has covered, so nothing gets skipped.</li>
+    <li>Works offline and syncs to the cloud after sign-in.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span><span class="title">Salary Calculator</span> · <span class="stack">TypeScript, React, Supabase, Vite</span></span><span class="meta"><a href="https://scuba3198.github.io/salary-calculator/">Live demo</a> · <a href="https://github.com/scuba3198/salary-calculator">Code</a></span></div>
+  <ul>
+    <li>Tracks workdays on a Bikram Sambat (Nepali) calendar and calculates monthly earnings with real-time statistics.</li>
+    <li>User sign-in, cloud sync and management of several organisations per user.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span><span class="title">Extensity Rust</span> · <span class="stack">Rust, WebAssembly, Chrome Extension (MV3)</span></span><span class="meta"><a href="https://github.com/scuba3198/extensity-rust">Code</a></span></div>
+  <ul>
+    <li>Complete rewrite of the Extensity extension in Rust compiled to WebAssembly, fully Manifest V3 compliant.</li>
+    <li>Enables, disables and groups browser extensions using custom profiles.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span><span class="title">Frostbyte</span> · <span class="stack">C#, Windows</span></span><span class="meta"><a href="https://scuba3198.github.io/Frostbyte/">Site</a> · <a href="https://github.com/scuba3198/Frostbyte">Code</a></span></div>
+  <ul>
+    <li>Windows utility with a small GUI that lowers CPU temperature by switching power schemes.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span><span class="title">NEPSE Momentum Dashboard</span> · <span class="stack">JavaScript, HTML, CSS</span></span><span class="meta"><a href="https://scuba3198.github.io/nepse-momentum-trader/">Live demo</a> · <a href="https://github.com/scuba3198/nepse-momentum-trader">Code</a></span></div>
+  <ul>
+    <li>Fully client-side dashboard that automates an ATR momentum trading strategy for the Nepal Stock Exchange: position sizing, trailing stops and P&amp;L.</li>
+  </ul>
+</div>
+<div class="item more">
+  <span class="title">More on GitHub:</span>
+  Loan Calculator &amp; Cure Evolution <span class="stack">(ReScript, React)</span> ·
+  OLED Wallpaper Automator <span class="stack">(Rust)</span> ·
+  Battery Cap <span class="stack">(C#)</span> ·
+  Bionic Reading &amp; Allow Copy+ <span class="stack">(TypeScript extensions)</span> ·
+  Brave Feature Control &amp; VpnAdGuardSwitch <span class="stack">(PowerShell)</span> ·
+  this portfolio site <span class="stack">(React, CI/CD)</span>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <div class="row"><span><span class="title">B.E. in Software Engineering</span> · Bohai University, Jinzhou, China</span><span class="meta">2018</span></div>
+</div>
+
+
+<h2>Certifications</h2>
+<div class="item">
+  <div class="row"><span><span class="title">AI Fluency: Framework and Foundations</span> · Anthropic (Claude Academy)</span><span class="meta"><a href="https://academy.claude.com/verify/fd02111d2057363e890705f80fba123d">Verify</a> · Dec 2026</span></div>
+</div>
+</body>
+</html>

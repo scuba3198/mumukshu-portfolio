@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import Experience from "./components/Experience";
 import DiveLog from "./components/DiveLog";
+import Resume from "./components/Resume";
 import { portfolioData } from "./data/portfolio";
 
 // Direct link to the dive log: https://mumukshudc.com/#divelog
@@ -49,13 +50,7 @@ function App(): React.JSX.Element {
 			case "programming":
 				return <DiveLog onBack={() => setActiveTab("home")} />;
 			case "resume":
-				return (
-					<iframe
-						src={`${import.meta.env.BASE_URL}Mumukshu_DC_Resume_Updated.pdf`}
-						title="Mumukshu D.C. resume"
-						className="w-full min-h-[75vh] rounded-lg bg-white"
-					/>
-				);
+				return <Resume />;
 			default:
 				return home;
 		}
